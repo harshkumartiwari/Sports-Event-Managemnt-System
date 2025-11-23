@@ -1,0 +1,9 @@
+create or replace FUNCTION HASH_PASSWORD(p_password IN VARCHAR2)
+RETURN VARCHAR2 AS
+BEGIN
+  RETURN DBMS_CRYPTO.HASH(
+      src => UTL_I18N.STRING_TO_RAW(p_password, 'AL32UTF8'),
+      typ => DBMS_CRYPTO.HASH_SH256
+  );
+END;
+/
